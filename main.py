@@ -202,7 +202,7 @@ def draw_wisp_trail():
     for i in range(26):
         t = i / 25
         x = int(70 + 880 * t)
-        y = int(120 - 78 * math.sin(t * math.pi) + 26 * t)
+        y = int(92 - 62 * math.sin(t * math.pi) + 10 * t)
         r = 3 + int(7 * t)
         for rr, alpha in ((r * 3, 0.10), (r * 2, 0.18), (r, 0.85)):
             for yy in range(y - rr, y + rr + 1):
@@ -225,31 +225,31 @@ def draw_card():
     draw_wisp_trail()
 
     # cream scorecard panel with a double gold border
-    rounded_rect(56, 120, 968, 972, 28, GOLD)
-    rounded_rect(64, 128, 960, 964, 24, CREAM)
+    rounded_rect(56, 104, 968, 980, 28, GOLD)
+    rounded_rect(64, 112, 960, 972, 24, CREAM)
 
-    text_centered(512, 156, "THE WISP OPEN", 9, INK, bold=True)
-    rect(150, 240, 874, 245, GOLD)
-    text_centered(512, 262, "UP-W  -  10 OF 10 HOLES", 5, GREEN, bold=True)
+    text_centered(512, 132, "THE WISP OPEN", 9, INK, bold=True, tracking=6)
+    rect(150, 212, 874, 217, GOLD)
+    text_centered(512, 232, "UP-W  -  10 OF 10 HOLES", 5, GREEN, bold=True)
 
     # table header
-    hy = 330
-    draw_text(150, hy, "HOLE", 4, MUTED, bold=True)
-    text_right(640, hy, "PAR", 4, MUTED, bold=True)
-    text_right(790, hy, "BYTES", 4, MUTED, bold=True)
+    hy = 292
+    draw_text(164, hy, "HOLE", 4, MUTED, bold=True)
+    text_right(600, hy, "PAR", 4, MUTED, bold=True)
+    text_right(760, hy, "BYTES", 4, MUTED, bold=True)
     text_right(905, hy, "+/-", 4, MUTED, bold=True)
-    rect(110, hy + 40, 914, hy + 43, GOLD_LIGHT)
+    rect(110, hy + 38, 914, hy + 41, GOLD_LIGHT)
 
-    row_h = 50
-    y = hy + 56
+    row_h = 46
+    y = hy + 52
     for n, (name, par, played) in enumerate(HOLES, 1):
         if n % 2 == 0:
-            rect(110, y - 8, 914, y + row_h - 14, CREAM_SHADE)
-        circle(128, y + 15, 17, GREEN)
-        text_centered(128, y + 5, str(n), 3, WHITE, bold=True)
+            rect(110, y - 6, 914, y + row_h - 12, CREAM_SHADE)
+        circle(128, y + 16, 19, GREEN)
+        text_centered(128, y + 6, str(n), 3, WHITE, bold=True)
         draw_text(164, y, name, 5, INK, bold=True)
-        text_right(640, y, str(par), 5, MUTED)
-        text_right(790, y, str(played), 5, INK, bold=True)
+        text_right(600, y, str(par), 5, MUTED)
+        text_right(760, y, str(played), 5, INK, bold=True)
         diff = played - par
         label = ("+" if diff > 0 else "-") + str(abs(diff))
         text_right(905, y, label, 5, RED if diff > 0 else GREEN_MID,
@@ -257,15 +257,12 @@ def draw_card():
         y += row_h
 
     # total band
-    band_y = y + 14
-    rounded_rect(110, band_y, 914, band_y + 92, 16, GREEN)
-    draw_text(146, band_y + 22, "TOTAL", 6, GOLD_LIGHT, bold=True)
+    band_y = y + 12
+    rounded_rect(110, band_y, 914, band_y + 84, 16, GREEN)
+    draw_text(146, band_y + 24, "TOTAL BYTES", 5, GOLD_LIGHT, bold=True)
     text_right(878, band_y + 14, "2,451", 8, WHITE, bold=True)
-    draw_text(146, band_y + 62, "BYTES", 3, GOLD_LIGHT)
-    text_centered(512, band_y + 118, "1,089 UNDER PAR  (PAR 3,540)", 5,
-                  GREEN, bold=True)
-
-    draw_flag(902, 150)
+    text_centered(512, band_y + 104, "1,089 UNDER PAR  (PAR 3,540)", 5,
+                  GREEN, bold=True, tracking=3)
 
 
 def encode_png():
